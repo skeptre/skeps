@@ -15,7 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   };
 
   const navRoutes = SITE.nav
-    .filter((link) => !link.external)
+    // Pages only: leave out external links and files such as the CV PDF.
+    .filter((link) => !link.external && !link.href.endsWith(".pdf"))
     .map((link) => ({
       url: `${SITE.url}${link.href}`,
       lastModified: lastModifiedFor(link.href),
