@@ -167,6 +167,29 @@ export const WORK: WorkItem[] = [
     ],
   },
   {
+    id: "bakery-shop",
+    title: "Bakery online ordering",
+    blurb:
+      "Shopify store for an independent bakery (client unnamed): paid cake ordering with date rules and per-order details, an order-first homepage, and content the owner edits herself.",
+    categories: ["client", "web-mobile"],
+    kicker: "client · e-commerce",
+    status: "live",
+    year: "2026",
+    stack: ["Shopify", "Liquid", "JavaScript"],
+    cover: {
+      kind: "terminal",
+      lines: [
+        "product: cake  variants: size x topper",
+        "line item: flavour, collection date, notes",
+        "rule: collection date >= today + 7 days",
+        "theme: draft copy -> preview -> publish",
+      ],
+    },
+    size: "normal",
+    accent: LIME,
+    links: [{ label: "Case study", href: "/projects/bakery-online-ordering-shopify" }],
+  },
+  {
     id: "virezio",
     title: "Virezio",
     blurb:
