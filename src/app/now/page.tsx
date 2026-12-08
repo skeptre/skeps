@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import BackLink from "@/components/ui/BackLink";
-import PageHeader from "@/components/ui/PageHeader";
-import PageShell from "@/components/ui/PageShell";
 import { SITE } from "@/config/site";
 import { NOW_UPDATED } from "@/data/now";
 import { RELAY } from "@/data/relay";
@@ -80,56 +78,51 @@ const ITEMS: Item[] = [
   },
 ];
 
-const linkClass =
-  "mt-auto rounded font-mono text-sm text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
 export default function NowPage() {
   return (
-    <PageShell>
+    <main id="main" className="wrap">
       <BackLink />
 
-      <PageHeader
-        label="Now"
-        title="What I'm working on and learning"
-        description={
-          <>
-            Updated by hand. <time dateTime={NOW_UPDATED} className="whitespace-nowrap">{`Last updated ${NOW_UPDATED}`}</time>
-          </>
-        }
-        constrained
-      />
+      <div className="page-head">
+        <h1 className="h1">What I&apos;m working on and learning</h1>
+        <p className="lede">
+          Updated by hand.{" "}
+          <time dateTime={NOW_UPDATED} className="whitespace-nowrap">{`Last updated ${NOW_UPDATED}`}</time>
+        </p>
+      </div>
 
-      <ul className="mt-14 grid gap-5 md:grid-cols-2">
+      <ul className="items list" style={{ marginBottom: 72 }}>
         {ITEMS.map((item) => (
-          <li
-            key={item.eyebrow}
-            className="flex flex-col gap-3 rounded-[20px] border border-border bg-card p-7 transition-colors hover:border-primary/40"
-          >
-            <p className="font-mono text-[13px] text-primary">{item.eyebrow}</p>
-            <h2 className="text-[1.375rem] font-semibold leading-tight tracking-[-0.03em] text-foreground">
-              {item.title}
-            </h2>
-            <p className="text-[15px] font-light leading-6 text-muted-foreground">{item.body}</p>
-            {item.link ? (
-              item.link.external ? (
-                <a
-                  href={item.link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.link.ariaLabel}
-                  className={linkClass}
-                >
-                  {item.link.label}
-                </a>
-              ) : (
-                <Link href={item.link.href} className={linkClass}>
-                  {item.link.label}
-                </Link>
-              )
-            ) : null}
+          <li key={item.eyebrow} className="entry">
+            <p className="entry-k mono">{item.eyebrow}</p>
+            <div>
+              <h2 style={{ margin: "0 0 6px", fontSize: 15, fontWeight: 700, letterSpacing: "0.02em", textTransform: "uppercase" }}>
+                {item.title}
+              </h2>
+              <p>{item.body}</p>
+              {item.link ? (
+                <p>
+                  {item.link.external ? (
+                    <a
+                      href={item.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={item.link.ariaLabel}
+                      className="act"
+                    >
+                      {item.link.label}
+                    </a>
+                  ) : (
+                    <Link href={item.link.href} className="act">
+                      {item.link.label}
+                    </Link>
+                  )}
+                </p>
+              ) : null}
+            </div>
           </li>
         ))}
       </ul>
-    </PageShell>
+    </main>
   );
 }

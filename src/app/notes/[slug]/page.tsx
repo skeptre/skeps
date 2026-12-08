@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { SITE } from "@/config/site";
 import { BLOG_POSTS, getBlogPost } from "@/data/posts";
 import BackLink from "@/components/ui/BackLink";
-import PageShell from "@/components/ui/PageShell";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -70,30 +69,23 @@ export default async function BlogPostPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageShell>
+      <main id="main" className="wrap">
         <BackLink href="/notes" label="Notes" />
 
-        <article className="mx-auto max-w-3xl">
-          <header className="pt-10">
-            <p className="font-mono text-[15px] text-primary">Note</p>
-            <h1 className="mt-3 text-[clamp(2.25rem,4.4vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-foreground">
-              {post.title}
-            </h1>
-            <p className="mt-5 text-[19px] font-light leading-[1.5] text-muted-foreground">
-              {post.description}
+        <article className="article">
+          <header className="article-head">
+            <h1 className="h1">{post.title}</h1>
+            <p className="lede">{post.description}</p>
+            <p className="meta">
+              <time dateTime={post.published}>{post.published}</time> · {post.readingTime}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-mono text-sm text-muted-foreground">
-              <time dateTime={post.published}>{post.published}</time>
-              <span aria-hidden>·</span>
-              <span>{post.readingTime}</span>
-            </div>
           </header>
 
-          <div className="mt-12">
+          <div className="prose">
             <Post />
           </div>
         </article>
-      </PageShell>
+      </main>
     </>
   );
 }

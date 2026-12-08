@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { LampContainer } from "@/components/aceternity/lamp";
 import SocialLinksNav from "@/components/site/SocialLinksNav";
 import BackLink from "@/components/ui/BackLink";
 import CopyEmailButton from "@/components/ui/CopyEmailButton";
@@ -33,31 +32,33 @@ export default function ContactPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main id="main" className="min-h-screen bg-background text-foreground">
-        <div className="site-container pt-8">
-          <BackLink />
+      <main id="main" className="wrap">
+        <BackLink />
+
+        <div className="page-head">
+          <h1 className="h1">Want to talk engineering?</h1>
+          <p className="lede">
+            For software engineering opportunities, technical collaboration, or questions about my
+            projects, email is the best way to reach me.
+          </p>
         </div>
 
-        <LampContainer>
-          <h1 className="mt-4 text-center text-[clamp(2.5rem,5.6vw,5rem)] font-semibold leading-none tracking-[-0.05em] text-foreground">
-            Want to talk engineering?
-          </h1>
-          <p className="mt-6 max-w-[36rem] text-center text-[19px] font-light leading-relaxed text-muted-foreground">
-            For software engineering opportunities, technical collaboration, or questions about
-            my projects, email is the best way to reach me.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <div className="items" style={{ borderTopColor: "var(--fg)" }}>
+          <div className="item" style={{ paddingBottom: 28 }}>
             <a
               href={`mailto:${SITE.email}`}
               aria-label={`Send email to ${SITE.email}`}
-              className="rounded-md font-mono text-base text-foreground underline underline-offset-4 transition-colors hover:text-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:text-lg"
+              className="big-mail"
             >
               {SITE.email}
             </a>
-            <CopyEmailButton email={SITE.email} />
+            <div className="row-actions">
+              <CopyEmailButton email={SITE.email} />
+            </div>
           </div>
-          <SocialLinksNav className="mt-8 justify-center" exclude={["/contact"]} />
-        </LampContainer>
+        </div>
+        <SocialLinksNav exclude={["/contact"]} />
+        <div style={{ height: 72 }} />
       </main>
     </>
   );

@@ -3,10 +3,7 @@ import { Suspense } from "react";
 
 import { SITE } from "@/config/site";
 import { WORK } from "@/data/work";
-import { WorkGridStatic, WorkGridWithParams } from "@/components/work/WorkGrid";
-import BackLink from "@/components/ui/BackLink";
-import PageHeader from "@/components/ui/PageHeader";
-import PageShell from "@/components/ui/PageShell";
+import { WorkListStatic, WorkListWithParams } from "@/components/work/WorkList";
 
 const DESCRIPTION = `Data pipelines, AI evaluation, backend services, live client sites and experiments by ${SITE.name}.`;
 
@@ -40,41 +37,25 @@ const jsonLd = {
 };
 
 export default function ProjectsPage() {
-  const live = WORK.filter((w) => w.status === "live").length;
-
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageShell>
-        <BackLink href="/" label="home" />
+      <main id="main" className="wrap">
+        <div className="page-head">
+          <h1 className="h1">Projects</h1>
+          <p className="lede">
+            Data pipelines, AI evaluation, backend services, live client sites and the experiments
+            I build for fun. Filter by what you care about, or scroll through all of it.
+          </p>
+        </div>
 
-        <PageHeader
-          label="Projects"
-          title="Things I've built"
-          description="Data pipelines, AI evaluation, backend services, live client sites and the experiments I build for fun. Filter by what you care about, or scroll through all of it."
-          constrained
-        />
-
-        <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 font-mono text-[13px] text-muted-foreground">
-          {[
-            { value: WORK.length, label: "projects" },
-            { value: live, label: "live right now" },
-            { value: WORK.filter((w) => w.categories.includes("client")).length, label: "for real clients" },
-          ].map((stat) => (
-            <div key={stat.label} className="flex items-baseline gap-2">
-              <dt className="order-2">{stat.label}</dt>
-              <dd className="order-1 text-2xl font-semibold text-foreground">{stat.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <Suspense fallback={<WorkGridStatic />}>
-          <WorkGridWithParams />
+        <Suspense fallback={<WorkListStatic />}>
+          <WorkListWithParams />
         </Suspense>
-      </PageShell>
+      </main>
     </>
   );
 }

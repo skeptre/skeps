@@ -55,10 +55,7 @@ export default function ProjectMediaGallery({
 
   return (
     <>
-      <div className="space-y-4">
-        <p className="font-mono text-xs text-muted-foreground">
-          select artifact to expand
-        </p>
+      <div className="media-grid">
 
         {featured && (
           <ProjectMediaCard
@@ -70,7 +67,7 @@ export default function ProjectMediaGallery({
         )}
 
         {primaryItems.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="media-grid two">
             {primaryItems.map((item) => (
               <ProjectMediaCard
                 key={item.image}
@@ -83,7 +80,7 @@ export default function ProjectMediaGallery({
         )}
 
         {gridItems.length > 0 && (
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="media-grid two">
             {gridItems.map((item) => (
               <ProjectMediaCard
                 key={item.image}

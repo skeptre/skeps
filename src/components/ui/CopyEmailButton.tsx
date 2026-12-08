@@ -39,15 +39,12 @@ export default function CopyEmailButton({ email, className }: Props) {
     navigator.clipboard.writeText(email).then(flash, selectFallback);
   }
 
-  const base =
-    "inline-flex h-12 items-center justify-center rounded-full border border-border bg-secondary/60 px-5 font-mono text-sm text-foreground transition-colors hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
   return (
     <>
       <button
         type="button"
         onClick={handleClick}
-        className={className ? `${base} ${className}` : base}
+        className={className ? `plain-btn ${className}` : "plain-btn"}
       >
         {copied ? "Copied" : "Copy email"}
       </button>

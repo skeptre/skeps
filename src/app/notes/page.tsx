@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { SITE } from "@/config/site";
 import { BLOG_POSTS } from "@/data/posts";
-import BackLink from "@/components/ui/BackLink";
-import PageHeader from "@/components/ui/PageHeader";
-import PageShell from "@/components/ui/PageShell";
-import ProjectTiltCard from "@/components/projects/ProjectTiltCard";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -15,29 +12,29 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <PageShell>
-      <BackLink />
+    <main id="main" className="wrap">
+      <div className="page-head">
+        <h1 className="h1">Notes</h1>
+        <p className="lede">
+          Technical notes from projects, experiments, and things I had to understand properly
+          before I could build them.
+        </p>
+      </div>
 
-      <PageHeader
-        label="Notes"
-        title="Engineering notes"
-        description="Technical notes from projects, experiments, and things I had to understand properly before I could build them."
-        constrained
-      />
-
-      <div className="mt-12 grid gap-5 md:grid-cols-2">
+      <div className="items">
         {BLOG_POSTS.map((post) => (
-          <ProjectTiltCard
-            key={post.slug}
-            eyebrow={`${post.published} · ${post.readingTime}`}
-            title={post.title}
-            description={post.description}
-            href={`/notes/${post.slug}`}
-            stack={post.tags}
-            footer="Read note →"
-          />
+          <div key={post.slug} className="item">
+            <span className="item-t">
+              <Link href={`/notes/${post.slug}`}>{post.title}</Link>
+            </span>
+            <span className="item-d">{post.description}</span>
+            <span className="item-m">
+              <time dateTime={post.published}>{post.published}</time> · {post.readingTime}
+              {post.tags.length > 0 ? ` · ${post.tags.join(" · ")}` : ""}
+            </span>
+          </div>
         ))}
       </div>
-    </PageShell>
+    </main>
   );
 }

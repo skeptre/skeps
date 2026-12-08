@@ -2,10 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-import ProjectTiltCard from "@/components/projects/ProjectTiltCard";
 import BackLink from "@/components/ui/BackLink";
-import PageHeader from "@/components/ui/PageHeader";
-import PageShell from "@/components/ui/PageShell";
 import { SITE } from "@/config/site";
 import { PROJECTS } from "@/data/projects";
 import { RELAY } from "@/data/relay";
@@ -38,16 +35,11 @@ const jsonLd = {
 const BENCHMARK_SLUG = "llm-benchmarking-framework-for-financial-sentiment-analysis";
 const BENCHMARK = PROJECTS.find((project) => project.slug === BENCHMARK_SLUG);
 
-const linkClass =
-  "rounded font-mono text-sm text-primary hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background";
-
 function Block({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <section className="grid gap-4 border-t border-border py-10 lg:grid-cols-[14rem_1fr] lg:gap-12">
-      <h2 className="font-mono text-[15px] font-normal text-primary">{label}</h2>
-      <div className="max-w-[40rem] space-y-4 text-[17px] font-light leading-relaxed text-muted-foreground">
-        {children}
-      </div>
+    <section className="entry">
+      <h2 className="entry-k">{label}</h2>
+      <div>{children}</div>
     </section>
   );
 }
@@ -59,29 +51,30 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PageShell>
+      <main id="main" className="wrap">
         <BackLink />
 
-        <PageHeader
-          label="About"
-          title="Engineer, building toward ML systems."
-          description="I'm Mansoor Ali, a software engineer. I recently graduated in Software Engineering from Manchester Metropolitan University."
-          constrained
-        />
+        <div className="page-head">
+          <h1 className="h1">Engineer, building toward ML systems.</h1>
+          <p className="lede">
+            I&apos;m Mansoor Ali, a software engineer. I recently graduated in Software Engineering
+            from Manchester Metropolitan University.
+          </p>
+        </div>
 
-        <div className="mt-16">
+        <div className="items" style={{ borderTopColor: "var(--fg)" }}>
           <Block label="What I build">
             <p>
               Backend systems, data pipelines and LLM evaluation tooling, mostly in Python and
               PostgreSQL. I also work in TypeScript and React, and in C#.
             </p>
             <p>
-              My final-year project was a benchmarking framework that compares GPT-4o and
-              Gemini 2.5 Flash on financial sentiment analysis.
+              My final-year project was a benchmarking framework that compares GPT-4o and Gemini
+              2.5 Flash on financial sentiment analysis.
               {BENCHMARK ? (
                 <>
                   {" "}
-                  <Link href={`/projects/${BENCHMARK.slug}`} className="rounded text-primary underline decoration-border underline-offset-4 hover:decoration-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                  <Link href={`/projects/${BENCHMARK.slug}`} className="inline">
                     Read the case study
                   </Link>
                   .
@@ -99,12 +92,11 @@ export default function AboutPage() {
 
           <Block label="Learning">
             <p>
-              I am learning ML from the ground up. I train small vision transformers and
-              nano-GPTs to understand how they work, with the aim of doing research-grade ML
-              work.
+              I am learning ML from the ground up. I train small vision transformers and nano-GPTs
+              to understand how they work, with the aim of doing research-grade ML work.
             </p>
             <p>
-              <Link href="/now" className={linkClass}>
+              <Link href="/now" className="act">
                 What I&apos;m working on now →
               </Link>
             </p>
@@ -116,44 +108,52 @@ export default function AboutPage() {
           </Block>
         </div>
 
-        <section className="border-t border-border pt-10">
-          <h2 className="font-mono text-[15px] font-normal text-primary">Selected projects</h2>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
-            <ProjectTiltCard
-              eyebrow={RELAY.eyebrow}
-              eyebrowTone="accent"
-              title={RELAY.title}
-              description={RELAY.description}
-              href={RELAY.github}
-              external
-              ariaLabel={RELAY.ariaLabel}
-              footer="View on GitHub →"
-              resting
-              glow
-            />
+        <section className="section" style={{ paddingTop: 56 }} aria-labelledby="about-projects">
+          <div className="sec-head">
+            <h2 id="about-projects" className="sec-title">
+              Selected projects
+            </h2>
+          </div>
+          <div className="items" style={{ borderTop: 0 }}>
+            <div className="item">
+              <span className="item-t">
+                <a href={RELAY.github} target="_blank" rel="noopener noreferrer" aria-label={RELAY.ariaLabel}>
+                  {RELAY.title}
+                </a>
+              </span>
+              <span className="item-d">{RELAY.description}</span>
+              <span className="item-m">{RELAY.eyebrow} · View on GitHub →</span>
+            </div>
             {BENCHMARK ? (
-              <ProjectTiltCard
-                eyebrow="ML evaluation"
-                title={BENCHMARK.title}
-                description="Evaluation harness comparing GPT-4o and Gemini 2.5 Flash on financial sentiment, with McNemar significance testing."
-                href={`/projects/${BENCHMARK.slug}`}
-                ariaLabel={`Read case study: ${BENCHMARK.title}`}
-                footer="Case study →"
-              />
+              <div className="item">
+                <span className="item-t">
+                  <Link href={`/projects/${BENCHMARK.slug}`}>{BENCHMARK.title}</Link>
+                </span>
+                <span className="item-d">
+                  Evaluation harness comparing GPT-4o and Gemini 2.5 Flash on financial sentiment,
+                  with McNemar significance testing.
+                </span>
+                <span className="item-m">ML evaluation · Case study →</span>
+              </div>
             ) : null}
           </div>
         </section>
 
-        <section className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-3 border-t border-border pt-10">
-          <p className="text-[19px] font-light text-foreground">Want to talk engineering?</p>
-          <Link href="/contact" className={linkClass}>
-            Get in touch →
-          </Link>
-          <Link href="/now" className={linkClass}>
-            See what I&apos;m working on →
-          </Link>
+        <section className="section" style={{ paddingBottom: 72 }}>
+          <div className="sec-head">
+            <h2 className="sec-title">Want to talk engineering?</h2>
+            <span />
+          </div>
+          <div className="row-actions">
+            <Link href="/contact" className="label">
+              Get in touch →
+            </Link>
+            <Link href="/now" className="label">
+              See what I&apos;m working on →
+            </Link>
+          </div>
         </section>
-      </PageShell>
+      </main>
     </>
   );
 }
