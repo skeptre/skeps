@@ -32,7 +32,7 @@ const jsonLd = {
   ],
 };
 
-const HOME_IDS = ["retail-ops", "relay", "llm-benchmark", "activity-tracker", "bakery-shop", "construction-site"];
+const HOME_IDS = ["retail-ops", "llm-benchmark", "activity-tracker", "bakery-shop", "construction-site"];
 const HOME_PROJECTS = HOME_IDS.flatMap((id) => WORK.filter((w) => w.id === id));
 const LATEST_NOTES = BLOG_POSTS.slice(0, 2);
 
