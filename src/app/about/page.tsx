@@ -111,7 +111,7 @@ export default function AboutPage() {
           </Block>
 
           <Block label="Work and languages">
-            <p>I am open to roles in Manchester, London and Paris.</p>
+            <p>I am open to roles anywhere in the UK.</p>
             <p>I speak English, Italian, Urdu and Punjabi.</p>
           </Block>
         </div>
