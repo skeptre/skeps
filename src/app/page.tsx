@@ -48,9 +48,9 @@ export default function Page() {
             <h1 className="h1">Software Engineer</h1>
             <p className="sub">Backend · Data · Language models</p>
             <p className="lede">
-              Mansoor Ali (noun): a 2026 Software Engineering graduate in Manchester who builds
-              backend systems, data pipelines and tools for testing language models, mostly in
-              Python and PostgreSQL. Open to junior roles anywhere in the UK.
+              2026 Software Engineering graduate in Manchester. I build backend systems, data
+              pipelines and tools for testing language models, mostly in Python and PostgreSQL.
+              Open to junior roles anywhere in the UK.
             </p>
           </div>
           <BlackHole />
