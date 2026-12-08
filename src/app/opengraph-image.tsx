@@ -30,7 +30,7 @@ export default function OGImage() {
             letterSpacing: "0.05em",
           }}
         >
-          Software engineer · backend, data, AI evaluation
+          Software engineer · Python, TypeScript, data, AI
         </div>
 
         <div

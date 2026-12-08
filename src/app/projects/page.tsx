@@ -5,7 +5,7 @@ import { SITE } from "@/config/site";
 import { WORK } from "@/data/work";
 import { WorkListStatic, WorkListWithParams } from "@/components/work/WorkList";
 
-const DESCRIPTION = `Data pipelines, AI evaluation, backend services, live client sites and experiments by ${SITE.name}.`;
+const DESCRIPTION = `Data pipelines, AI evaluation, web and mobile apps, live client sites and experiments by ${SITE.name}.`;
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -47,7 +47,7 @@ export default function ProjectsPage() {
         <div className="page-head">
           <h1 className="h1">Projects</h1>
           <p className="lede">
-            Data pipelines, AI evaluation, backend services, live client sites and the experiments
+            Data pipelines, AI evaluation, web and mobile apps, live client sites and the experiments
             I build for fun. Filter by what you care about, or scroll through all of it.
           </p>
         </div>
