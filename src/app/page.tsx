@@ -22,7 +22,7 @@ const jsonLd = {
   email: `mailto:${SITE.email}`,
   sameAs: [SITE.github, SITE.linkedin, SITE.leetcode],
   knowsAbout: [
-    "Backend engineering",
+    "Software engineering",
     "Python",
     "FastAPI",
     "PostgreSQL",
@@ -47,10 +47,11 @@ export default function Page() {
         <section className="hero">
           <div className="hero-text">
             <h1 className="h1">Software Engineer</h1>
-            <p className="sub">Backend · Data · Language models</p>
+            <p className="sub">Python · TypeScript · Data · AI</p>
             <p className="lede">
-              2026 Software Engineering graduate in Manchester. I build backend systems, data
-              pipelines and tools for testing language models, mostly in Python and PostgreSQL.
+              2026 Software Engineering graduate in Manchester. I build web apps, data
+              pipelines and tools for testing language models, mostly in Python, TypeScript and
+              PostgreSQL.
               Open to junior roles anywhere in the UK.
             </p>
           </div>
