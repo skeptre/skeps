@@ -72,7 +72,7 @@ export default function ProjectMediaModal({
   return createPortal(
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 p-4 sm:p-6"
+      className="modal"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-media-modal-title"
@@ -80,70 +80,31 @@ export default function ProjectMediaModal({
         if (e.target === overlayRef.current) onClose();
       }}
     >
-      <div className="relative flex max-h-full w-full max-w-6xl flex-col gap-4">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            {item.category && (
-              <p className="mb-1 font-mono text-xs text-primary">
-                {item.category}
-              </p>
-            )}
-            <h2
-              id="project-media-modal-title"
-              className="text-lg font-semibold tracking-[-0.02em] text-foreground"
-            >
-              {item.title}
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm font-light leading-relaxed text-muted-foreground">
-              {item.description}
-            </p>
+      <div className="modal-in">
+        <div className="modal-bar">
+          <div>
+            <h2 id="project-media-modal-title">{item.title}</h2>
+            <p>{item.description}</p>
           </div>
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            className="shrink-0 min-h-10 px-4 rounded-full border border-border bg-secondary/60 font-mono text-sm text-muted-foreground transition-colors hover:border-primary/60 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-            aria-label="Close image viewer"
-          >
-            esc ✕
+          <button ref={closeRef} type="button" onClick={onClose} className="btn" aria-label="Close image viewer">
+            Close
           </button>
         </div>
 
-        <div className="relative min-h-0 flex-1 overflow-hidden rounded-[20px] border border-border bg-card">
-          <div className="relative aspect-video max-h-[min(70vh,720px)] w-full sm:aspect-[16/10]">
-            <Image
-              src={item.image}
-              alt={item.description}
-              fill
-              className="object-contain"
-              sizes="100vw"
-              priority
-            />
-          </div>
+        <div className="modal-img">
+          <Image src={item.image} alt={item.description} fill className="object-contain" sizes="100vw" priority />
         </div>
 
-        <div className="flex items-center justify-between gap-4 font-mono text-sm text-muted-foreground">
+        <div className="modal-foot">
           <span>
             {index + 1} / {items.length}
           </span>
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => onNavigate(index - 1)}
-              disabled={!hasPrev}
-              className="min-h-10 px-4 rounded-full border border-border bg-secondary/60 font-mono text-sm text-muted-foreground transition-colors enabled:hover:border-primary/60 enabled:hover:text-foreground disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-label="Previous image"
-            >
-              ← prev
+          <div>
+            <button type="button" onClick={() => onNavigate(index - 1)} disabled={!hasPrev} className="btn" aria-label="Previous image">
+              ← Prev
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate(index + 1)}
-              disabled={!hasNext}
-              className="min-h-10 px-4 rounded-full border border-border bg-secondary/60 font-mono text-sm text-muted-foreground transition-colors enabled:hover:border-primary/60 enabled:hover:text-foreground disabled:opacity-40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-              aria-label="Next image"
-            >
-              next →
+            <button type="button" onClick={() => onNavigate(index + 1)} disabled={!hasNext} className="btn" aria-label="Next image">
+              Next →
             </button>
           </div>
         </div>

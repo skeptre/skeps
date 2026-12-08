@@ -18,7 +18,7 @@ export default async function OGImage({
     (
       <div
         style={{
-          background: "#050507",
+          background: "#2F2E2C",
           width: "100%",
           height: "100%",
           display: "flex",
@@ -30,7 +30,7 @@ export default async function OGImage({
       >
         <div
           style={{
-            color: "#67E8F9",
+            color: "#A9A49C",
             fontSize: 18,
             fontFamily: "monospace",
             marginBottom: 28,
@@ -42,7 +42,7 @@ export default async function OGImage({
 
         <div
           style={{
-            color: "#F4F4F5",
+            color: "#F1EEE8",
             fontSize: 60,
             fontWeight: 700,
             lineHeight: 1.1,
@@ -55,7 +55,7 @@ export default async function OGImage({
 
         <div
           style={{
-            color: "#A1A1AA",
+            color: "#D9D5CE",
             fontSize: 24,
             marginTop: 24,
             lineHeight: 1.4,
@@ -67,7 +67,7 @@ export default async function OGImage({
 
         <div
           style={{
-            color: "#67E8F9",
+            color: "#A9A49C",
             fontSize: 18,
             fontFamily: "monospace",
             marginTop: 52,

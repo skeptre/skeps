@@ -1,26 +1,22 @@
+import Link from "next/link";
 
-import { MovingBorderButton } from "@/components/aceternity/moving-border";
 import BackLink from "@/components/ui/BackLink";
-import PageHeader from "@/components/ui/PageHeader";
-import PageShell from "@/components/ui/PageShell";
 
 export default function NotFound() {
   return (
-    <PageShell>
+    <main id="main" className="wrap">
       <BackLink />
 
-      <PageHeader
-        label="404"
-        title="Page not found."
-        description="This route doesn't exist. Head back home."
-        constrained
-      />
-
-      <div className="mt-10">
-        <MovingBorderButton href="/" borderRadius="14px">
-          Back home
-        </MovingBorderButton>
+      <div className="page-head">
+        <p className="sub mono">404</p>
+        <h1 className="h1">Page not found.</h1>
+        <p className="lede">This route doesn&apos;t exist. Head back home.</p>
+        <p>
+          <Link href="/" className="label">
+            Back home →
+          </Link>
+        </p>
       </div>
-    </PageShell>
+    </main>
   );
 }
