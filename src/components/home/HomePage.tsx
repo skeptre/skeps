@@ -90,7 +90,7 @@ export default function HomePage() {
 
           <p className="mt-8 max-w-[34rem] text-[19px] font-light leading-relaxed text-muted-foreground">
             APIs, data pipelines and LLM evaluation tooling in Python and PostgreSQL. Open to
-            roles in Manchester, London and Paris.
+            roles anywhere in the UK.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-3">
