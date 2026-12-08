@@ -5,7 +5,6 @@ import type { ReactNode } from "react";
 import BackLink from "@/components/ui/BackLink";
 import { SITE } from "@/config/site";
 import { PROJECTS } from "@/data/projects";
-import { RELAY } from "@/data/relay";
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,6 +33,7 @@ const jsonLd = {
 
 const BENCHMARK_SLUG = "llm-benchmarking-framework-for-financial-sentiment-analysis";
 const BENCHMARK = PROJECTS.find((project) => project.slug === BENCHMARK_SLUG);
+const RETAIL_OPS = PROJECTS.find((project) => project.slug === "retail-operations-intelligence-platform");
 
 function Block({ label, children }: { label: string; children: ReactNode }) {
   return (
@@ -66,7 +66,7 @@ export default function AboutPage() {
           <Block label="What I build">
             <p>
               Backend systems, data pipelines and LLM evaluation tooling, mostly in Python and
-              PostgreSQL. I also work in TypeScript and React, and in C#.
+              PostgreSQL. I also work in TypeScript, React and SQL.
             </p>
             <p>
               My final-year project was a benchmarking framework that compares GPT-4o and Gemini
@@ -85,8 +85,8 @@ export default function AboutPage() {
 
           <Block label="Currently building">
             <p>
-              Relay, an open-source webhook relay, is my main project. I am building it step by
-              step: accept the event once, deliver it reliably, and show exactly what happened.
+              Upgrading my Retail &amp; Operations Intelligence Platform so the Python and
+              PostgreSQL pipeline runs on real public data on a schedule.
             </p>
           </Block>
 
@@ -115,15 +115,18 @@ export default function AboutPage() {
             </h2>
           </div>
           <div className="items" style={{ borderTop: 0 }}>
-            <div className="item">
-              <span className="item-t">
-                <a href={RELAY.github} target="_blank" rel="noopener noreferrer" aria-label={RELAY.ariaLabel}>
-                  {RELAY.title}
-                </a>
-              </span>
-              <span className="item-d">{RELAY.description}</span>
-              <span className="item-m">{RELAY.eyebrow} · View on GitHub →</span>
-            </div>
+            {RETAIL_OPS ? (
+              <div className="item">
+                <span className="item-t">
+                  <Link href={`/projects/${RETAIL_OPS.slug}`}>{RETAIL_OPS.title}</Link>
+                </span>
+                <span className="item-d">
+                  Batch ELT pipeline in Python, Prefect and PostgreSQL, with data-quality checks and a
+                  FastAPI layer.
+                </span>
+                <span className="item-m">Data engineering · Case study →</span>
+              </div>
+            ) : null}
             {BENCHMARK ? (
               <div className="item">
                 <span className="item-t">
