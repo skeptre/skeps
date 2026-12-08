@@ -134,19 +134,27 @@ export const WORK: WorkItem[] = [
     links: [{ label: "Code", href: "https://github.com/skeptre/relay" }],
   },
   {
-    id: "solance",
-    title: "SOLANCE",
+    id: "construction-site",
+    title: "Construction firm website",
     blurb:
-      "B2B site for a Paris construction and interior-finishing firm, built around one goal: architects and contractors submitting tenders with their files.",
+      "B2B site for a construction and interior-finishing firm (client unnamed), built around one goal: architects and contractors sending tender requests with their files.",
     categories: ["client", "web-mobile"],
     kicker: "client · construction",
     status: "live",
     year: "2026",
     stack: ["Astro", "TypeScript", "Cloudflare Workers"],
-    cover: { kind: "browser", url: "solanceparis.fr", tone: "stone" },
+    cover: {
+      kind: "terminal",
+      lines: [
+        "site: Astro on Cloudflare Workers",
+        "audience: architects, contractors",
+        "goal: tender request + files",
+      ],
+    },
     size: "normal",
     accent: AMBER,
-    links: [{ label: "Live", href: "https://solanceparis.fr" }],
+    note: "Client site, not linked here",
+    links: [],
   },
   {
     id: "sana",
