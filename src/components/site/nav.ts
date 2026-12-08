@@ -17,5 +17,6 @@ export const FOOTER_LINKS: HeaderLink[] = [
   { label: "CV (PDF)", href: "/Mansoor_Ali_CV.pdf", newTab: true },
   { label: "GitHub", href: SITE.github, newTab: true },
   { label: "LinkedIn", href: SITE.linkedin, newTab: true },
+  { label: "LeetCode", href: SITE.leetcode, newTab: true },
   { label: "SkepsLabs", href: SITE.skepslabs, newTab: true },
 ];
