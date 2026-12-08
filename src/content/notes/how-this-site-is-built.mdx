@@ -1,68 +1,74 @@
 ---
 title: "How this site is built"
-description: "A tour of the stack, the build-time notes pipeline, the Cloudflare Workers deployment and the CI checks behind this site."
-published: "2026-11-07"
-tags: ["Next.js", "Cloudflare", "MDX"]
-draft: true
+description: "The stack behind this site, how the ASCII black hole works, the font bug that made it shake, and the checks every change goes through."
+published: "2026-12-08"
+tags: ["Next.js", "TypeScript", "Cloudflare", "Performance"]
 ---
 
-This is a walk through how the site in this repository is put together, written from the repository itself.
+In December I redesigned this site to be much simpler: one charcoal background, Helvetica, one monospace font and an ASCII black hole. This note covers how it is put together, one bug worth writing up, and what the redesign did to performance.
 
 ## The stack
 
-The site is Next.js 16 with the App Router, React 19 and TypeScript, styled with Tailwind CSS v4. Animation comes from the `motion` package. Notes are MDX, compiled by `@next/mdx` with remark and rehype plugins for GFM, KaTeX maths, heading anchors and syntax highlighting through `rehype-pretty-code`. It runs on a Cloudflare Worker through the OpenNext Cloudflare adapter.
+Next.js 16 with the App Router, React 19 and TypeScript. Notes are MDX files, compiled at build time with plugins for GFM, KaTeX maths, heading anchors and syntax highlighting. The site runs on a Cloudflare Worker through the OpenNext adapter.
 
-## How pages are built
+Most of the redesign was deleting things. The old version had an animation library and a set of animated components (spotlight, lamp, beams, 3D tilt cards). All of that went: the redesign deleted about 3,100 lines and added about 2,000. Pages are server components by default. Only a few small pieces run in the browser: the black hole, the mobile menu, the project filter, the image gallery and the copy-email button.
 
-Everything lives under `src/app` and uses the App Router. Pages are server components by default. A component only becomes a client component when it needs the browser, and those files start with `"use client"`.
+Text uses the system Helvetica stack, so it costs nothing to download. The only web font is IBM Plex Mono, one weight, self-hosted from npm through `next/font/local`. That keeps builds independent of Google Fonts and lets the site keep a strict `font-src 'self'` policy.
 
-Fonts are self-hosted. `src/app/layout.tsx` loads Sora and IBM Plex Mono with `next/font/local`, pointing at the `.woff2` files shipped by the `@fontsource` packages in `node_modules`. A comment in that file gives the reason: builds never depend on a Google Fonts fetch, and a strict `font-src 'self'` policy keeps working.
+## The black hole
 
-## The Spotlight and the other Aceternity components
+The black hole on the home page is plain text: an 84 by 42 grid of characters inside a `<pre>`.
 
-The repository keeps a set of animated components in `src/components/aceternity`: a spotlight, a lamp, background beams, a moving border, a 3D tilt card, flip words and a text-generate effect.
+`src/lib/black-hole.ts` exports one pure function, `frame(t, hole, swirl)`. For every cell it works out a brightness from three shapes: the dark centre, a bright ring around it, and a flattened accretion disk crossing in front. It then picks a character from a ramp running from space to `@`. A sine term driven by `t` makes streaks flow round the disk.
 
-Every one of them calls `useReducedMotion` from `motion/react`. What happens next depends on the component:
+Because `frame` is pure, the server can call it once with `t = 0` and send real art in the HTML. The page shows the black hole even with JavaScript turned off, and nothing shifts when the script loads.
 
-- The spotlight renders its SVG at full opacity instead of applying the entrance animation class.
-- The text-generate effect renders plain spans instead of animated ones.
-- The lamp renders its expanded state directly, with no transition.
-- Background beams and the moving border skip their animated layers.
-- The 3D card turns off the pointer-driven tilt.
+The client component calls the same function again about 30 times a second and writes the result straight into `pre.textContent`. React never re-renders it, so there is no diffing of 3,500 characters on every frame. Moving the pointer over it bends the grid: points near the cursor are rotated by an angle that fades with distance, and the hole drifts gently towards the pointer. After three seconds without movement it goes back to wandering on its own.
 
-The Playwright accessibility tests also emulate `reducedMotion: "reduce"` before running axe, so that path is exercised in CI.
+It also stops when it should:
+
+- An `IntersectionObserver` pauses it when it scrolls off screen.
+- A `visibilitychange` listener pauses it when the tab is in the background.
+- With `prefers-reduced-motion`, it never starts and the static first frame stays.
+
+## The bug that made it shake
+
+On the first preview the black hole jittered: rows changed width from frame to frame. ASCII art only holds its shape in a monospace font, so the art was clearly being drawn in Helvetica.
+
+The cause was one CSS custom property. The stylesheet defines
+
+```css
+:root {
+  --mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, monospace;
+}
+```
+
+but `next/font` defines `--font-ibm-plex-mono` through a class, and that class was on `<body>`. At `:root` the variable did not exist yet, so `--mono` was *invalid at computed-value time*. The browser does not fall back to the rest of the list in that case. It treats `font-family` as unset, and the element inherits Helvetica from the page.
+
+The fix was one line in `layout.tsx`: put the font class on `<html>`, so the variable exists where `--mono` reads it. I checked it in Chrome by reading the computed font of the `<pre>` before and after.
+
+## Performance
+
+I measured with Lighthouse on a local production build before and after the redesign:
+
+| Page | Before | After |
+| --- | --- | --- |
+| Home | 84 | 98 |
+| Projects | 63 | 82 |
+
+Most of the gain came from removing the animation library, the animated components and the extra font files, not from tuning.
+
+## Checks on every change
+
+Every change goes to a branch first. Cloudflare builds each branch into its own preview URL, and nothing reaches `master`, and so the live site, until I have looked at the preview.
+
+GitHub Actions runs on every push and pull request:
+
+1. ESLint, `tsc --noEmit` and a Next.js build.
+2. The full Cloudflare Worker build.
+3. Playwright smoke tests and axe accessibility checks, with reduced motion emulated.
+4. Lighthouse CI on four pages, failing the build if accessibility, best practices or SEO drop below 90.
 
 ## The notes pipeline
 
-A note is an MDX file in `src/content/notes`. The frontmatter holds a title, a description, a published date and tags. Before every build and dev run, `scripts/build-notes-index.mjs` reads that frontmatter with `gray-matter` and writes `src/content/notes-index.json`. The `prebuild:next` and `predev` scripts call it, and it fails with a message naming the file when a field is missing.
-
-`src/data/posts.ts` imports that JSON. The blog index, the post route's `generateStaticParams`, the sitemap, the RSS feed and the home page's latest note all read from it. Nothing reads the filesystem at runtime, which matters because a Worker has no filesystem. Posts marked `draft: true` are left out of the index, so they get no route, sitemap entry or feed item.
-
-## Deployment
-
-`npm run build` runs `opennextjs-cloudflare build`, which produces the `.open-next` directory that `wrangler.jsonc` points at. The Worker is named `skeps`, and that name must stay the same to target the existing Worker. OpenNext's own build step is overridden in `open-next.config.ts` to call `npm run build:next`, which avoids a recursive build.
-
-`aliskeps.com` is attached to the Worker as a Cloudflare Custom Domain. According to the README, `www.aliskeps.com` is not a second Worker domain. It is a proxied DNS record with a 301 redirect to `https://aliskeps.com` that keeps the path and query string.
-
-## Quality gates
-
-The GitHub Actions workflow in `.github/workflows/ci.yml` runs on pushes and pull requests to `master`. Its jobs are:
-
-1. `check` runs ESLint, `tsc --noEmit` and `npm run build:next`.
-2. `cloudflare` runs the full `npm run build` for the Worker artifact.
-3. `e2e` installs Chromium and runs the Playwright smoke tests and the axe accessibility checks.
-4. `lighthouse` runs Lighthouse CI as a matrix of four jobs, one each for `/`, `/projects`, `/notes` and `/contact`.
-
-`lighthouserc.cjs` asserts a minimum score of 0.9 for Accessibility, Best Practices and SEO. Performance is not a gate.
-
-A note's frontmatter looks like this:
-
-```mdx
----
-title: "Post title"
-description: "One sentence."
-published: "2026-11-07"
-tags: ["Next.js"]
-draft: true
----
-```
+A note is an MDX file in `src/content/notes`. Before every build, a script reads each file's frontmatter (title, description, date, tags) and writes a JSON index. The notes page, the sitemap and the RSS feed all read that index, so nothing touches the filesystem at runtime. That matters on a Worker, which has no filesystem. Drafts are left out of the index, so they get no page, sitemap entry or feed item.

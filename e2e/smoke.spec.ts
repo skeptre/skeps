@@ -46,7 +46,7 @@ test.describe("route smoke", () => {
     ).toHaveAttribute("href", "/projects");
 
     const projects = page.locator("#projects ol > li");
-    await expect(projects).toHaveCount(6);
+    await expect(projects).toHaveCount(5);
     await expect(
       page.getByRole("link", { name: "Retail & Operations Intelligence Platform" }),
     ).toHaveAttribute("href", "/projects/retail-operations-intelligence-platform");
