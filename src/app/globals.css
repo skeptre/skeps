@@ -351,6 +351,55 @@ main.wrap {
   grid-column: span 8;
 }
 
+/* interests: two columns of short numbered items */
+.interests {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  border-top: 1px solid var(--fg);
+}
+.interest {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 4px;
+  align-items: baseline;
+  align-content: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.interest-n {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+.interest-t {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.interest-t a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.interest-d {
+  grid-column: 2;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--fg-2);
+}
+@media (max-width: 760px) {
+  .interests {
+    grid-template-columns: minmax(0, 1fr);
+    border-top: 0;
+  }
+}
+
 /* ---- footer --------------------------------------------------------- */
 .ftr {
   display: flex;

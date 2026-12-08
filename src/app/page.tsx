@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SITE } from "@/config/site";
 import BlackHole from "@/components/home/BlackHole";
 import ProjectRows from "@/components/projects/ProjectRows";
+import { INTERESTS } from "@/data/interests";
 import { BLOG_POSTS } from "@/data/posts";
 import { WORK } from "@/data/work";
 
@@ -83,6 +84,29 @@ export default function Page() {
             </div>
           </section>
         ) : null}
+        <section id="interests" className="section split" aria-labelledby="interests-heading">
+          <h2 id="interests-heading" className="sec-title">
+            Interests
+          </h2>
+          <ol className="interests">
+            {INTERESTS.map((it, i) => (
+              <li key={it.title} className="interest">
+                <span className="interest-n">{String(i + 1).padStart(2, "0")}</span>
+                <span className="interest-t">
+                  {it.href ? (
+                    <a href={it.href} target="_blank" rel="noopener noreferrer">
+                      {it.title}
+                      <span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  ) : (
+                    it.title
+                  )}
+                </span>
+                <span className="interest-d">{it.line}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
       </main>
     </>
   );
