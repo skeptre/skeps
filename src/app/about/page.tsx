@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${SITE.name} is a software engineer building backend systems, data pipelines and LLM evaluation tooling, and learning ML from the ground up.`,
+  description: `${SITE.name} is a software engineer building web apps, data pipelines and LLM evaluation tools, and learning ML from the ground up.`,
   alternates: { canonical: `${SITE.url}/about` },
 };
 
@@ -22,7 +22,7 @@ const jsonLd = {
   alumniOf: "Manchester Metropolitan University",
   knowsLanguage: ["English", "Italian", "Urdu", "Punjabi"],
   knowsAbout: [
-    "Backend engineering",
+    "Software engineering",
     "Python",
     "PostgreSQL",
     "Data engineering",
@@ -65,8 +65,8 @@ export default function AboutPage() {
         <div className="items" style={{ borderTopColor: "var(--fg)" }}>
           <Block label="What I build">
             <p>
-              Backend systems, data pipelines and LLM evaluation tooling, mostly in Python and
-              PostgreSQL. I also work in TypeScript, React and SQL.
+              Web apps, data pipelines and LLM evaluation tools, mostly in Python, TypeScript and
+              React, with SQL and PostgreSQL underneath.
             </p>
             <p>
               My final-year project was a benchmarking framework that compares GPT-4o and Gemini
