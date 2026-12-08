@@ -26,7 +26,7 @@ const ITEMS: Item[] = [
   {
     eyebrow: "Looking for",
     title: "My first engineering role",
-    body: "Junior software engineer, data, AI and application support roles, including graduate schemes, in Manchester, London or Paris. I work best in a team, so that matters to me as much as the stack.",
+    body: "Junior software engineer, data, AI and application support roles, including graduate schemes, anywhere in the UK. I work best in a team, so that matters to me as much as the stack.",
     link: { href: "/contact", label: "Get in touch →" },
   },
   {
