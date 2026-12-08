@@ -116,24 +116,6 @@ export const WORK: WorkItem[] = [
     ],
   },
   {
-    id: "relay",
-    title: "Relay",
-    blurb:
-      "Open-source webhook relay that takes delivery off the critical path: accept an event once, deliver it reliably, and show exactly what happened.",
-    categories: ["backend"],
-    kicker: "open source",
-    status: "in progress",
-    year: "2026",
-    stack: ["C#", "ASP.NET Core", "PostgreSQL", "React"],
-    cover: {
-      kind: "terminal",
-      lines: ["# phase 0: foundations", "POST /hooks/stripe  → 202 stored", "deliver  try 1  ✗ 503", "deliver  try 2  ✓ 200"],
-    },
-    size: "tall",
-    accent: CYAN,
-    links: [{ label: "Code", href: "https://github.com/skeptre/relay" }],
-  },
-  {
     id: "construction-site",
     title: "Construction firm website",
     blurb:

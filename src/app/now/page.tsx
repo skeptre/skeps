@@ -4,7 +4,6 @@ import Link from "next/link";
 import BackLink from "@/components/ui/BackLink";
 import { SITE } from "@/config/site";
 import { NOW_UPDATED } from "@/data/now";
-import { RELAY } from "@/data/relay";
 
 export const metadata: Metadata = {
   title: "Now",
@@ -29,14 +28,9 @@ const ITEMS: Item[] = [
   },
   {
     eyebrow: "Building",
-    title: RELAY.title,
-    body: "An open-source webhook relay. It accepts the event once, delivers it reliably, and shows exactly what happened.",
-    link: {
-      href: RELAY.github,
-      label: "View on GitHub →",
-      external: true,
-      ariaLabel: RELAY.ariaLabel,
-    },
+    title: "Retail Ops on real data",
+    body: "Moving my Python, Prefect and PostgreSQL pipeline from generated data to real public data, running on a schedule with GitHub Actions.",
+    link: { href: "/projects/retail-operations-intelligence-platform", label: "Read the case study →" },
   },
   {
     eyebrow: "Just shipped",
