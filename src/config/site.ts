@@ -27,7 +27,7 @@ export const SITE = {
   role: "Software Engineer",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aliskeps.com",
   description:
-    "Software Engineer building backend systems, data pipelines, and AI evaluation tooling with Python, TypeScript, and modern cloud infrastructure.",
+    "Software Engineer building web apps, data pipelines and AI evaluation tools with Python, TypeScript and React.",
   email: "aliskepss@gmail.com",
   github: "https://github.com/skeptre",
   linkedin: "https://www.linkedin.com/in/skeps/",
