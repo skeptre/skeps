@@ -54,8 +54,8 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={plexMono.variable}>
+    <html lang="en" className={plexMono.variable} suppressHydrationWarning>
+      <body>
         <a href="#main" className="skip">
           Skip to content
         </a>
