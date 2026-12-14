@@ -23,17 +23,17 @@ export const PROJECTS: Project[] = [
   {
     slug: "retail-operations-intelligence-platform",
     title: "Retail & Operations Intelligence Platform",
-    description: "Python ELT pipeline that loads about 1.07 million real invoice lines from UCI Online Retail II into PostgreSQL through bronze, silver and gold layers, with a rollback-on-failure quality gate and a FastAPI API.",
+    description: "Python ELT pipeline for real retail data (UCI Online Retail II, about 1.07 million invoice lines) into PostgreSQL through bronze, silver and gold layers, with a rollback-on-failure quality gate and a FastAPI API.",
     type: "data engineering",
     paragraphs: [
       "An ELT pipeline for an online retailer, built on real data: the UCI Online Retail II dataset, about 1.07 million invoice lines from a UK gift-ware retailer between December 2009 and December 2011. It started on generated data for 10 stores. In December 2026 it moved to this real dataset, built with AI-assisted development (Claude Code) under my review, because real data is messier and teaches more.",
       "The pipeline downloads the workbook, stores the raw file and a Parquet copy by content hash, and bulk-loads every row into a bronze table as text with PostgreSQL COPY. SQL then builds the silver layer (typed order lines, markets and products) and the gold layer (daily sales by market and product returns).",
       "Not every odd row is an error. Cancellations, stock adjustments, postage lines and guest checkouts are kept and labelled, because dropping them would hide real business events. Rows that cannot be trusted, such as a missing invoice or a quantity that is not a number, are quarantined in bronze with a reason and never reach silver.",
       "Each run is one database transaction. If any error-level quality check fails (row counts, quarantine rate, positive sale quantities, no future dates, gold revenue matching silver), the whole load rolls back and the last good data stays in place. Prefect runs the stages, every run is recorded, and FastAPI serves sales, returns and run history.",
-      "It runs locally with Docker today. A weekly run in Azure (Blob Storage and Azure Database for PostgreSQL, scheduled by GitHub Actions with OIDC sign-in) is built and documented, but not switched on yet.",
+      "It has been tested end to end on a full-size sample file with the same shape as the real one, and the first run on the real file is next. It runs locally with Docker today. A weekly run in Azure (Blob Storage and Azure Database for PostgreSQL, scheduled by GitHub Actions with OIDC sign-in) is built and documented, but not switched on yet.",
     ],
     bullets: [
-      "Real dataset: about 1.07 million invoice lines (UCI Online Retail II, CC BY 4.0)",
+      "Built for a real dataset: about 1.07 million invoice lines (UCI Online Retail II, CC BY 4.0)",
       "Bronze, silver and gold layers in PostgreSQL, loaded with COPY",
       "Business events (cancellations, adjustments, guest checkouts) kept and labelled; bad rows quarantined with a reason",
       "One transaction per run: a failed quality gate rolls the whole load back",
