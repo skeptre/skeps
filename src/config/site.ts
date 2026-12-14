@@ -24,10 +24,10 @@ const nav: NavLink[] = [
 export const SITE = {
   name: "Mansoor Ali",
   handle: "ali",
-  role: "Software Engineer",
+  role: "Junior Software Engineer",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aliskeps.com",
   description:
-    "Software Engineer building web apps, data pipelines and AI evaluation tools with Python, TypeScript and React.",
+    "Junior Software Engineer in Manchester building data pipelines in Python, SQL and PostgreSQL, and teaching myself AI and ML. Open to junior data and software roles in the UK.",
   email: "aliskepss@gmail.com",
   github: "https://github.com/skeptre",
   linkedin: "https://www.linkedin.com/in/skeps/",
@@ -35,6 +35,6 @@ export const SITE = {
   // Side-project lab: experiments and niche ideas, published as "Skeps".
   skepslabs: "https://skepslabs.com",
   // Bump this when page content changes (used for sitemap lastmod).
-  updated: "2026-12-07",
+  updated: "2026-12-14",
   nav,
 } as const;

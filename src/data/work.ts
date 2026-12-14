@@ -81,7 +81,7 @@ export const WORK: WorkItem[] = [
     id: "retail-ops",
     title: "Retail & Operations Intelligence Platform",
     blurb:
-      "A batch ELT pipeline that moves 50,000 generated transactions for 10 stores through bronze, silver and gold PostgreSQL schemas, with retries, a quarantine table and quality gates, served through FastAPI.",
+      "A batch ELT pipeline that loads about 1.07 million real invoice lines (UCI Online Retail II) through bronze, silver and gold PostgreSQL schemas, with a quarantine for bad rows and a quality gate that rolls back a bad load, served through FastAPI. Runs locally; a weekly Azure run is built but not switched on yet.",
     categories: ["ai-data", "software"],
     kicker: "data engineering",
     year: "2026",

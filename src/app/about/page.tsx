@@ -8,7 +8,7 @@ import { PROJECTS } from "@/data/projects";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `${SITE.name} is a software engineer building web apps, data pipelines and LLM evaluation tools, and learning ML from the ground up.`,
+  description: `${SITE.name} is a junior software engineer in Manchester who builds data pipelines in Python and SQL and is teaching himself AI and machine learning.`,
   alternates: { canonical: `${SITE.url}/about` },
 };
 
@@ -106,7 +106,7 @@ export default function AboutPage() {
 
           <Block label="Work and languages">
             <p>I am open to roles anywhere in the UK.</p>
-            <p>I speak English, Italian, Urdu and Punjabi, and conversational French.</p>
+            <p>I speak English, Italian, Urdu and Punjabi, and basic French.</p>
           </Block>
         </div>
 

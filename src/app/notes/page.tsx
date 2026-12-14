@@ -5,7 +5,7 @@ import { SITE } from "@/config/site";
 import { BLOG_POSTS } from "@/data/posts";
 
 export const metadata: Metadata = {
-  title: "Blog",
+  title: "Notes",
   description: `Technical notes on software engineering, data, AI, and projects by ${SITE.name}.`,
   alternates: { canonical: `${SITE.url}/notes` },
 };
