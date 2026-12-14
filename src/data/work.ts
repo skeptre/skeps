@@ -251,7 +251,8 @@ export const WORK: WorkItem[] = [
     },
     size: "normal",
     accent: LIME,
-    links: [{ label: "Code", href: "https://github.com/skeptre/log-triage" }],
+    note: "Code not public yet",
+    links: [],
   },
   {
     id: "ticket-classifier",
