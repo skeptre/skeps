@@ -30,6 +30,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/blog", destination: "/notes", permanent: true },
       { source: "/blog/:slug*", destination: "/notes/:slug*", permanent: true },
+      // The Support Ticket API case study was retired in Dec 2026.
+      { source: "/projects/support-ticket-management-api", destination: "/projects", permanent: true },
     ];
   },
   async headers() {
