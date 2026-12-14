@@ -32,7 +32,7 @@ const jsonLd = {
   ],
 };
 
-const HOME_IDS = ["retail-ops", "llm-benchmark", "activity-tracker", "bakery-shop", "construction-site"];
+const HOME_IDS = ["gb-grid", "retail-ops", "bug-squad", "activity-tracker", "bakery-shop"];
 const HOME_PROJECTS = HOME_IDS.flatMap((id) => WORK.filter((w) => w.id === id));
 const LATEST_NOTES = BLOG_POSTS.slice(0, 2);
 
@@ -49,9 +49,8 @@ export default function Page() {
             <h1 className="h1">Software Engineer</h1>
             <p className="sub">Python · TypeScript · Data · AI</p>
             <p className="lede">
-              2026 Software Engineering graduate in Manchester. I build web apps, data
-              pipelines and tools for testing language models, mostly in Python, TypeScript and
-              PostgreSQL.
+              2026 Software Engineering graduate in Manchester. I build data pipelines and
+              software in Python, SQL and TypeScript, and I&apos;m teaching myself AI and ML.
               Open to junior roles anywhere in the UK.
             </p>
           </div>
