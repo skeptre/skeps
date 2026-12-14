@@ -28,9 +28,14 @@ const ITEMS: Item[] = [
   },
   {
     eyebrow: "Building",
-    title: "Retail Ops on real data",
-    body: "Moving my Python, Prefect and PostgreSQL pipeline from generated data to real public data, running on a schedule with GitHub Actions.",
-    link: { href: "/projects/retail-operations-intelligence-platform", label: "Read the case study →" },
+    title: "GB Grid Data Pipeline",
+    body: "An ELT pipeline for Great Britain electricity data: Elexon and NESO APIs into PostgreSQL on Azure, with dbt tests, set up to run hourly in GitHub Actions.",
+    link: {
+      href: "https://github.com/skeptre/gb-grid-pipeline",
+      label: "See the code →",
+      external: true,
+      ariaLabel: "See the GB Grid Data Pipeline code on GitHub in a new tab",
+    },
   },
   {
     eyebrow: "Just shipped",
@@ -51,8 +56,8 @@ const ITEMS: Item[] = [
   },
   {
     eyebrow: "Learning: transformers",
-    title: "Vision transformers and nanoGPT",
-    body: "Training small vision transformers and nanoGPT-style language models from scratch, to understand attention, training loops and evaluation. I started with no prior ML background in September 2026.",
+    title: "AI and ML, instead of a master's",
+    body: "Working by hand through a character-level GPT and a vision transformer in PyTorch, and explainable AI with SHAP, to understand attention, training loops and evaluation. I started with no prior ML background in September 2026.",
   },
   {
     eyebrow: "Learning: data structures & algorithms",

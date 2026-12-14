@@ -130,25 +130,6 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "support-ticket-management-api",
-    title: "Support Ticket Management API",
-    description: "FastAPI backend with JWT auth, SQLAlchemy ORM, Alembic migrations, Pydantic validation, pytest coverage, and Docker deployment.",
-    type: "backend / api",
-    paragraphs: [
-      "Developed a backend support ticket management API using Python and FastAPI with JWT authentication, user registration/login flows, and per-user ticket CRUD operations. Implemented SQLAlchemy models, Alembic database migrations, Pydantic validation schemas, and protected API routes with ownership-based access control. Added Docker support, automated pytest test coverage, and environment-based configuration management for local development and deployment workflows.",
-    ],
-    stack: [
-      "Python",
-      "FastAPI",
-      "SQLAlchemy",
-      "Pydantic",
-      "JWT",
-      "pytest",
-      "Docker",
-    ],
-    github: "https://github.com/skeptre/ticket-api",
-  },
-  {
     slug: "sana-wajid-photography",
     title: "Sana Wajid Photography",
     description: "Production photography portfolio for a Manchester-based wedding photographer, built with Next.js to match a Pixieset brand identity with improved responsiveness, SEO, and contact reliability.",

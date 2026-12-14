@@ -85,15 +85,17 @@ export default function AboutPage() {
 
           <Block label="Currently building">
             <p>
-              Upgrading my Retail &amp; Operations Intelligence Platform so the Python and
-              PostgreSQL pipeline runs on real public data on a schedule.
+              The GB Grid Data Pipeline: Great Britain electricity data from the Elexon and NESO
+              APIs, loaded into PostgreSQL on Azure with dbt tests and set up to run hourly in
+              GitHub Actions.
             </p>
           </Block>
 
           <Block label="Learning">
             <p>
-              I am learning ML from the ground up. I train small vision transformers and nano-GPTs
-              to understand how they work, with the aim of doing research-grade ML work.
+              Instead of a master&apos;s, I&apos;m teaching myself AI and machine learning. I&apos;m
+              working by hand through a character-level GPT and a vision transformer in PyTorch,
+              and explainable AI with SHAP.
             </p>
             <p>
               <Link href="/now" className="act">
@@ -104,7 +106,7 @@ export default function AboutPage() {
 
           <Block label="Work and languages">
             <p>I am open to roles anywhere in the UK.</p>
-            <p>I speak English, Italian, Urdu and Punjabi.</p>
+            <p>I speak English, Italian, Urdu and Punjabi, and conversational French.</p>
           </Block>
         </div>
 
