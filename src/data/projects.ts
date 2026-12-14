@@ -23,39 +23,42 @@ export const PROJECTS: Project[] = [
   {
     slug: "retail-operations-intelligence-platform",
     title: "Retail & Operations Intelligence Platform",
-    description: "Python ELT platform with PostgreSQL, Prefect orchestration, medallion architecture, and a FastAPI analytics REST API. Containerised with Docker Compose.",
-    type: "data engineering / backend",
+    description: "Python ELT pipeline for real retail data (UCI Online Retail II, about 1.07 million invoice lines) into PostgreSQL through bronze, silver and gold layers, with a rollback-on-failure quality gate and a FastAPI API.",
+    type: "data engineering",
     paragraphs: [
-      "A Python-based ELT data engineering platform simulating a multi-location retail business pipeline. The project processes raw transactional, inventory, and store data through a full medallion-style architecture (Bronze, Silver, Gold) using PostgreSQL.",
-      "Built ingestion pipelines to load raw CSV datasets into PostgreSQL, followed by in-database SQL transformations for cleaning, validation, deduplication, and aggregation. Implemented retry handling, quarantine logic for failed records, idempotent upserts, and pipeline run tracking to improve reliability and observability.",
-      "Developed orchestration workflows using Prefect to automate ingestion, transformation, and validation stages. Created data quality checks to detect invalid or inconsistent records before promoting datasets through the pipeline.",
-      "Exposed analytics through a FastAPI REST API with endpoints for daily sales metrics, inventory health alerts, and pipeline monitoring. Containerised the stack with Docker Compose, including PostgreSQL and pgAdmin for local development and testing.",
+      "An ELT pipeline for an online retailer, built on real data: the UCI Online Retail II dataset, about 1.07 million invoice lines from a UK gift-ware retailer between December 2009 and December 2011. It started on generated data for 10 stores. In December 2026 it moved to this real dataset, built with AI-assisted development (Claude Code) under my review, because real data is messier and teaches more.",
+      "The pipeline downloads the workbook, stores the raw file and a Parquet copy by content hash, and bulk-loads every row into a bronze table as text with PostgreSQL COPY. SQL then builds the silver layer (typed order lines, markets and products) and the gold layer (daily sales by market and product returns).",
+      "Not every odd row is an error. Cancellations, stock adjustments, postage lines and guest checkouts are kept and labelled, because dropping them would hide real business events. Rows that cannot be trusted, such as a missing invoice or a quantity that is not a number, are quarantined in bronze with a reason and never reach silver.",
+      "Each run is one database transaction. If any error-level quality check fails (row counts, quarantine rate, positive sale quantities, no future dates, gold revenue matching silver), the whole load rolls back and the last good data stays in place. Prefect runs the stages, every run is recorded, and FastAPI serves sales, returns and run history.",
+      "It has been tested end to end on a full-size sample file with the same shape as the real one, and the first run on the real file is next. It runs locally with Docker today. A weekly run in Azure (Blob Storage and Azure Database for PostgreSQL, scheduled by GitHub Actions with OIDC sign-in) is built and documented, but not switched on yet.",
     ],
     bullets: [
-      "End-to-end data engineering workflows",
-      "ELT pipeline design",
-      "Medallion architecture patterns (Bronze, Silver, Gold)",
-      "SQL-based data transformation and deduplication",
-      "Data quality validation and quarantine logic",
-      "API-driven analytics serving",
+      "Built for a real dataset: about 1.07 million invoice lines (UCI Online Retail II, CC BY 4.0)",
+      "Bronze, silver and gold layers in PostgreSQL, loaded with COPY",
+      "Business events (cancellations, adjustments, guest checkouts) kept and labelled; bad rows quarantined with a reason",
+      "One transaction per run: a failed quality gate rolls the whole load back",
+      "Raw files stored by content hash, so an unchanged source is stored once",
+      "6 FastAPI endpoints for sales, returns, health and pipeline runs",
+      "50 pytest tests, 16 of them integration tests against a real PostgreSQL in CI",
       "Workflow orchestration with Prefect",
-      "Docker-based infrastructure with Docker Compose",
-      "Automated testing and CI-oriented development practices",
+      "Azure infrastructure in Bicep, ready but not switched on yet",
     ],
     stack: [
       "Python",
       "PostgreSQL",
       "Prefect",
       "FastAPI",
-      "Docker",
+      "pandas",
+      "PyArrow",
       "Docker Compose",
+      "GitHub Actions",
     ],
     github: "https://github.com/skeptre/retail-ops-platform",
     media: [
       {
         title: "End-to-End Medallion Pipeline Architecture",
         description:
-          "End-to-end Retail Ops platform architecture showing CSV ingestion, Prefect orchestration, Bronze/Silver/Gold transformations, validation and quarantine handling, analytics generation, and FastAPI serving endpoints.",
+          "Earlier version, on generated data. End-to-end Retail Ops platform architecture showing CSV ingestion, Prefect orchestration, Bronze/Silver/Gold transformations, validation and quarantine handling, analytics generation, and FastAPI serving endpoints.",
         image: `${RETAIL_OPS_MEDIA_BASE}/retail-ops-architecture.webp`,
         featured: true,
         category: "Architecture",
@@ -63,7 +66,7 @@ export const PROJECTS: Project[] = [
       {
         title: "Successful Prefect-Orchestrated Pipeline Run",
         description:
-          "Successful Prefect-orchestrated pipeline execution generating 10 stores, 2,000 inventory rows, and 50,000 transactions before completing ingestion, transformation, gold analytics generation, and validation stages.",
+          "Earlier version, on generated data. Successful Prefect-orchestrated pipeline execution generating 10 stores, 2,000 inventory rows, and 50,000 transactions before completing ingestion, transformation, gold analytics generation, and validation stages.",
         image: `${RETAIL_OPS_MEDIA_BASE}/prefect-pipeline-run.png`,
         primary: true,
         category: "Orchestration",
@@ -71,7 +74,7 @@ export const PROJECTS: Project[] = [
       {
         title: "FastAPI Analytics Layer",
         description:
-          "FastAPI analytics layer exposing sales, inventory, health, and pipeline monitoring endpoints through OpenAPI/Swagger documentation.",
+          "Earlier version, on generated data. FastAPI analytics layer exposing sales, inventory, health, and pipeline monitoring endpoints through OpenAPI/Swagger documentation.",
         image: `${RETAIL_OPS_MEDIA_BASE}/swagger-api-docs.png`,
         primary: true,
         category: "API Layer",
@@ -79,21 +82,21 @@ export const PROJECTS: Project[] = [
       {
         title: "Bronze Table With Ingestion Metadata",
         description:
-          "Bronze-layer inventory table containing ingestion metadata, source lineage, quarantine tracking fields, and raw operational inventory records.",
+          "Earlier version, on generated data. Bronze-layer inventory table containing ingestion metadata, source lineage, quarantine tracking fields, and raw operational inventory records.",
         image: `${RETAIL_OPS_MEDIA_BASE}/bronze-inventory-table.png`,
         category: "Validation",
       },
       {
         title: "PostgreSQL Bronze/Silver/Gold Schemas",
         description:
-          "PostgreSQL database organized using Bronze, Silver, and Gold schemas to separate raw ingestion data, cleaned relational models, and analytics-ready datasets.",
+          "Earlier version, on generated data. PostgreSQL database organized using Bronze, Silver, and Gold schemas to separate raw ingestion data, cleaned relational models, and analytics-ready datasets.",
         image: `${RETAIL_OPS_MEDIA_BASE}/postgres-medallion-schemas.png`,
         category: "Database",
       },
       {
         title: "Dockerized Local Infrastructure",
         description:
-          "Dockerized local infrastructure running PostgreSQL and pgAdmin services for pipeline execution, database management, and analytics development.",
+          "Earlier version, on generated data. Dockerized local infrastructure running PostgreSQL and pgAdmin services for pipeline execution, database management, and analytics development.",
         image: `${RETAIL_OPS_MEDIA_BASE}/docker-infrastructure.png`,
         category: "Infrastructure",
       },

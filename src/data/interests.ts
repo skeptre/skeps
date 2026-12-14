@@ -13,5 +13,5 @@ export const INTERESTS: Interest[] = [
   { title: "Rabbit holes", line: "Niche topics of any kind, wherever curiosity takes me." },
   { title: "Tinkering", line: "Running my own Minecraft server, an Obsidian knowledge vault and small tools for myself." },
   { title: "Problem solving", line: "LeetCode practice in Python.", href: "https://leetcode.com/u/skeps/" },
-  { title: "Languages", line: "English, Italian, Urdu and Punjabi, and learning French." },
+  { title: "Languages", line: "English, Italian, Urdu and Punjabi, and basic French." },
 ];

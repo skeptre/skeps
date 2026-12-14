@@ -38,6 +38,17 @@ const ITEMS: Item[] = [
     },
   },
   {
+    eyebrow: "Building",
+    title: "Bug Squad: AI agents that fix bugs",
+    body: "Writer, Tester and Reviewer agents fix bugs, and an eval harness plants 10 bugs in a toy library to score how many they really fix. I'm writing the agent loop and hand-offs myself.",
+    link: {
+      href: "https://github.com/skeptre/bug-squad",
+      label: "See the code →",
+      external: true,
+      ariaLabel: "See the Bug Squad code on GitHub in a new tab",
+    },
+  },
+  {
     eyebrow: "Just shipped",
     title: "Activity Tracker, redesigned",
     body: "Rebuilt the frontend of my team's React Native step tracker with a new design system, animated activity rings and a demo mode that runs in any browser.",
