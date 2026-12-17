@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+import LiveStatus from "@/components/projects/LiveStatus";
+
 import type { WorkItem, WorkLink } from "@/data/work";
 
 /** The link a project row opens: its case study if it has one, else its first link. */
@@ -50,6 +52,7 @@ export default function ProjectRows({
             <span className="row-d">
               {item.blurb}
               {!main && item.note ? <small>{item.note}</small> : null}
+              {item.live ? <LiveStatus live={item.live} /> : null}
             </span>
             <span className="row-tags">{item.stack.slice(0, tagCount).join(" · ")}</span>
             {others.length > 0 ? (
