@@ -54,7 +54,14 @@ export type WorkItem = {
  * until statusUrl loads, so it can be set before the site is public.
  * The host must also be in connect-src in src/proxy.ts.
  */
-export type WorkLive = { statusUrl: string; dashboardUrl: string };
+export type WorkLive = {
+  /** The JSON file the row reads. */
+  statusUrl: string;
+  /** Linked when all is well. */
+  dashboardUrl: string;
+  /** Linked when something is wrong: the page that says what. */
+  statusPageUrl: string;
+};
 
 const CYAN = "#67e8f9";
 const LIME = "#bef264";
@@ -88,6 +95,7 @@ export const WORK: WorkItem[] = [
     live: {
       statusUrl: "https://grid.aliskeps.com/status.json",
       dashboardUrl: "https://grid.aliskeps.com/dashboard.html",
+      statusPageUrl: "https://grid.aliskeps.com/",
     },
   },
   {

@@ -294,7 +294,8 @@ main.wrap {
   z-index: 1;
 }
 /* "In progress", or "Live · last run 12 min ago · ..." read from a status file.
-   State is in the words; the dot only repeats it (filled ok, ring otherwise). */
+   The words say the state ("Live", "Data problem", "Last run failed"...);
+   the dot only repeats it for the eye: filled when all is well, a ring otherwise. */
 .row-live {
   display: block;
   margin-top: 6px;

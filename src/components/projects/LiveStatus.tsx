@@ -9,15 +9,18 @@ const TIMEOUT_MS = 6000;
 
 /**
  * One line under a project's description. It says "In progress" until the
- * project's public status file loads, then "Live", when the last run was and
- * how many rows it added, with a link to the dashboard. If the file is
- * missing, broken or slow, the line stays "In progress": the row never claims
- * more than the status file shows.
+ * project's public status file loads, then says in words how the project is
+ * doing ("Live", "Live, with warnings", "Data problem", "Last run failed"),
+ * when it last ran and, when all is well, how many rows it added. A missing,
+ * broken or slow file keeps "In progress": the row never claims more than the
+ * status file shows. data-checked="true" marks that the answer has arrived.
  */
 export default function LiveStatus({ live }: { live: WorkLive }) {
   const [line, setLine] = useState<LiveLine | null>(null);
+  const [checked, setChecked] = useState(false);
 
   useEffect(() => {
+    let cancelled = false; // set when the row unmounts: then nothing is updated
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), TIMEOUT_MS);
 
@@ -29,14 +32,18 @@ export default function LiveStatus({ live }: { live: WorkLive }) {
     })
       .then((response) => (response.ok ? response.json() : null))
       .then((doc: unknown) => {
-        if (doc !== null) setLine(parseStatus(doc, Date.now()));
+        if (doc !== null && !cancelled) setLine(parseStatus(doc, Date.now()));
       })
       .catch(() => {
-        // Offline, blocked or not published yet: keep "In progress".
+        // Offline, blocked, not JSON or not published yet: keep "In progress".
       })
-      .finally(() => window.clearTimeout(timer));
+      .finally(() => {
+        window.clearTimeout(timer);
+        if (!cancelled) setChecked(true);
+      });
 
     return () => {
+      cancelled = true;
       window.clearTimeout(timer);
       controller.abort();
     };
@@ -44,18 +51,24 @@ export default function LiveStatus({ live }: { live: WorkLive }) {
 
   if (!line) {
     return (
-      <span className="row-live" data-state="pending">
+      <span className="row-live" data-state="pending" data-checked={checked}>
         In progress
       </span>
     );
   }
 
+  // When all is well the link opens the dashboard; otherwise the status page, which says what is wrong.
+  const link =
+    line.state === "ok"
+      ? { href: live.dashboardUrl, text: "Dashboard" }
+      : { href: live.statusPageUrl, text: "Status" };
+
   return (
-    <span className="row-live" data-state={line.state}>
+    <span className="row-live" data-state={line.state} data-checked="true">
       <span className="row-live-dot" aria-hidden="true" />
-      Live · {line.text} ·{" "}
-      <a href={live.dashboardUrl} target="_blank" rel="noopener noreferrer">
-        Dashboard
+      {line.text} ·{" "}
+      <a href={link.href} target="_blank" rel="noopener noreferrer">
+        {link.text}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
     </span>
