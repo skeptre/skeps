@@ -293,6 +293,41 @@ main.wrap {
   position: relative;
   z-index: 1;
 }
+/* "In progress", or "Live · last run 12 min ago · ..." read from a status file.
+   State is in the words; the dot only repeats it (filled ok, ring otherwise). */
+.row-live {
+  display: block;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.row-live[data-state="ok"],
+.row-live[data-state="warn"],
+.row-live[data-state="fail"] {
+  color: var(--fg-2);
+}
+.row-live-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border: 1px solid var(--fg);
+  border-radius: 50%;
+  vertical-align: 1px;
+}
+.row-live[data-state="ok"] .row-live-dot {
+  background: var(--fg);
+}
+.row-live a {
+  position: relative;
+  z-index: 1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 
 /* simple text items: notes on home, notes index, about */
 .items {

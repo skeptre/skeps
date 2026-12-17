@@ -21,7 +21,8 @@ const csp = [
   "font-src 'self'",
   "style-src 'self' 'unsafe-inline'",
   "script-src 'self' 'unsafe-inline'",
-  "connect-src 'self'",
+  // grid.aliskeps.com: the GB grid pipeline's status file, read by its project row.
+  "connect-src 'self' https://grid.aliskeps.com",
   "upgrade-insecure-requests",
 ].join("; ");
 

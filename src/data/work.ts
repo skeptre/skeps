@@ -45,7 +45,16 @@ export type WorkItem = {
   /** Shown instead of links when there is nothing public to open. */
   note?: string;
   links: WorkLink[];
+  /** A project that runs on its own: its row reads this status file (see LiveStatus). */
+  live?: WorkLive;
 };
+
+/**
+ * Where a running project publishes its status. The row says "In progress"
+ * until statusUrl loads, so it can be set before the site is public.
+ * The host must also be in connect-src in src/proxy.ts.
+ */
+export type WorkLive = { statusUrl: string; dashboardUrl: string };
 
 const CYAN = "#67e8f9";
 const LIME = "#bef264";
@@ -58,7 +67,7 @@ export const WORK: WorkItem[] = [
     id: "gb-grid",
     title: "GB Grid Data Pipeline",
     blurb:
-      "In progress. ELT pipeline that ingests Great Britain electricity data from the Elexon and NESO APIs into PostgreSQL on Azure, across bronze, silver and gold layers, with dbt and pytest tests, set up to run hourly in GitHub Actions.",
+      "ELT pipeline that ingests Great Britain electricity data from the Elexon and NESO APIs into PostgreSQL on Azure, across bronze, silver and gold layers, with dbt and pytest tests, set up to run hourly in GitHub Actions.",
     categories: ["ai-data"],
     kicker: "data engineering",
     status: "in progress",
@@ -76,6 +85,10 @@ export const WORK: WorkItem[] = [
     size: "hero",
     accent: CYAN,
     links: [{ label: "Code", href: "https://github.com/skeptre/gb-grid-pipeline" }],
+    live: {
+      statusUrl: "https://grid.aliskeps.com/status.json",
+      dashboardUrl: "https://grid.aliskeps.com/dashboard.html",
+    },
   },
   {
     id: "retail-ops",
