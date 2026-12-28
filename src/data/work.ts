@@ -85,8 +85,8 @@ export const WORK: WorkItem[] = [
       lines: [
         "elexon + neso apis -> blob storage",
         "load  bronze -> silver -> gold",
-        "dbt build   37 data tests",
-        "pytest      75 tests",
+        "dbt build   40 data tests",
+        "pytest      536 tests",
       ],
     },
     size: "hero",
@@ -118,6 +118,23 @@ export const WORK: WorkItem[] = [
       { label: "Case study", href: "/projects/retail-operations-intelligence-platform" },
       { label: "Code", href: "https://github.com/skeptre/retail-ops-platform" },
     ],
+  },
+  {
+    id: "agent-team",
+    title: "Agent Team: AI agents that check each other",
+    blurb:
+      "A team of AI agents for Claude: a Lead and 19 specialists that plan, build, test, review and verify the work, and stop for my approval before anything is merged. Its first job, a go-live check of my grid pipeline, found six faults while every test was passing. The fixes are merged, and the tests went from 75 to 530. Anyone can install it as a Claude Code plugin.",
+    categories: ["ai-data"],
+    kicker: "ai agents",
+    year: "2026",
+    stack: ["Claude Code", "Claude Opus", "Claude Sonnet", "Claude Haiku"],
+    cover: {
+      kind: "terminal",
+      lines: ["lead -> plan -> gate 1 (you approve)", "build -> test -> review -> verify", "critics never see the builder's notes", "gate 2: nothing merged without you"],
+    },
+    size: "normal",
+    accent: VIOLET,
+    links: [{ label: "Code", href: "https://github.com/skeptre/agent-team" }],
   },
   {
     id: "bug-squad",
